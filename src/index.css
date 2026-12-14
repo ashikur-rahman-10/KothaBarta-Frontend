@@ -131,3 +131,16 @@ html[data-theme="kblight"] .auth-bg { background-image: linear-gradient(135deg, 
 html[data-theme="kbdark"] .auth-bg { background-image: linear-gradient(135deg, #1f2529, #161a1d); }
 html[data-theme="kblight"] .soft-note { background: #E8F7EA; color: #2D2D2D; }
 html[data-theme="kbdark"] .soft-note { background: #1f2529; color: #e9edef; }
+
+/* disabled button: light/dark duitoi-te lekha dekha jay (age charcoal-e lekha mishe jachchilo) */
+.btn.btn[disabled], .btn.btn.btn-disabled {
+    background-color: oklch(var(--b3, 92% 0 0));
+    border-color: transparent;
+    color: oklch(var(--bc, 30% 0 0) / 0.5);
+    opacity: 1;
+    cursor: not-allowed;
+}
+.btn.btn-primary[disabled], .btn.btn-primary.btn-disabled {
+    background-color: oklch(var(--p, 57% 0.15 146) / 0.45);
+    color: oklch(var(--pc, 100% 0 0));
+}
