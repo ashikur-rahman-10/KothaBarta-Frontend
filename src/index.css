@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme color ekhane, jate tailwind config-er upor nirbhor na kore */
+html[data-theme="kblight"] {
+    color-scheme: light;
+    --p: 56.51% 0.1494 145.9; /* #2A8C3A */
+    --fallback-p: #2A8C3A;
+    --pc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-pc: #ffffff;
+    --s: 51.98% 0.0936 223.1; /* #0e7490 */
+    --fallback-s: #0e7490;
+    --sc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-sc: #ffffff;
+    --a: 50.00% 0.1193 242.7; /* #0369a1 */
+    --fallback-a: #0369a1;
+    --ac: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-ac: #ffffff;
+    --n: 29.72% 0.0000 0.0; /* #2D2D2D */
+    --fallback-n: #2D2D2D;
+    --nc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-nc: #ffffff;
+    --b1: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-b1: #ffffff;
+    --b2: 97.55% 0.0045 258.3; /* #F5F7FA */
+    --fallback-b2: #F5F7FA;
+    --b3: 92.29% 0.0098 252.8; /* #E1E6EC */
+    --fallback-b3: #E1E6EC;
+    --bc: 29.72% 0.0000 0.0; /* #2D2D2D */
+    --fallback-bc: #2D2D2D;
+    --er: 57.71% 0.2152 27.3; /* #dc2626 */
+    --fallback-er: #dc2626;
+    --erc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-erc: #ffffff;
+    --su: 52.73% 0.1371 150.1; /* #15803d */
+    --fallback-su: #15803d;
+    --suc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-suc: #ffffff;
+    --in: 58.76% 0.1389 242.0; /* #0284c7 */
+    --fallback-in: #0284c7;
+    --inc: 100.00% 0.0000 0.0; /* #ffffff */
+    --fallback-inc: #ffffff;
+    background-color: #ffffff;
+    color: #2D2D2D;
+}
+html[data-theme="kblight"] body {
+    background-color: #ffffff;
+    color: #2D2D2D;
+}
+html[data-theme="kbdark"] {
+    color-scheme: dark;
+    --p: 73.12% 0.1467 142.5; /* #6DBF67 */
+    --fallback-p: #6DBF67;
+    --pc: 23.45% 0.0465 150.5; /* #0b2412 */
+    --fallback-pc: #0b2412;
+    --s: 79.71% 0.1339 211.5; /* #22d3ee */
+    --fallback-s: #22d3ee;
+    --sc: 28.10% 0.0459 211.2; /* #042f36 */
+    --fallback-sc: #042f36;
+    --a: 75.35% 0.1390 232.7; /* #38bdf8 */
+    --fallback-a: #38bdf8;
+    --ac: 25.62% 0.0535 239.6; /* #04263a */
+    --fallback-ac: #04263a;
+    --n: 33.17% 0.0152 240.4; /* #2f373d */
+    --fallback-n: #2f373d;
+    --nc: 94.36% 0.0051 228.8; /* #e9edef */
+    --fallback-nc: #e9edef;
+    --b1: 21.49% 0.0085 240.3; /* #161a1d */
+    --fallback-b1: #161a1d;
+    --b2: 26.02% 0.0115 237.1; /* #1f2529 */
+    --fallback-b2: #1f2529;
+    --b3: 33.17% 0.0152 240.4; /* #2f373d */
+    --fallback-b3: #2f373d;
+    --bc: 94.36% 0.0051 228.8; /* #e9edef */
+    --fallback-bc: #e9edef;
+    --er: 71.06% 0.1661 22.2; /* #f87171 */
+    --fallback-er: #f87171;
+    --erc: 20.26% 0.0550 23.4; /* #2b0a0a */
+    --fallback-erc: #2b0a0a;
+    --su: 80.03% 0.1821 151.7; /* #4ade80 */
+    --fallback-su: #4ade80;
+    --suc: 26.64% 0.0628 152.9; /* #052e16 */
+    --fallback-suc: #052e16;
+    --in: 75.35% 0.1390 232.7; /* #38bdf8 */
+    --fallback-in: #38bdf8;
+    --inc: 25.62% 0.0535 239.6; /* #04263a */
+    --fallback-inc: #04263a;
+    background-color: #161a1d;
+    color: #e9edef;
+}
+html[data-theme="kbdark"] body {
+    background-color: #161a1d;
+    color: #e9edef;
+}
+
+/* Chat theme: --mine nijer bubble, --mine-text tar lekha, --bg1/--bg2 background gradient */
+.ct-default { --mine: #E1F5E3; --mine-text: #2D2D2D; --bg1: #F5F7FA; --bg2: #E8F7EA; }
+.ct-ocean { --mine: #0369a1; --bg1: #e0f2fe; --bg2: #cffafe; }
+.ct-sunset { --mine: #c2410c; --bg1: #fff7ed; --bg2: #fce7f3; }
+.ct-forest { --mine: #3f6212; --bg1: #f7fee7; --bg2: #dcfce7; }
+.ct-lavender { --mine: #6d28d9; --bg1: #f5f3ff; --bg2: #e0e7ff; }
+.ct-rose { --mine: #be123c; --bg1: #fff1f2; --bg2: #fae8ff; }
+html[data-theme="kbdark"] .ct-default { --mine: #1f5f32; --mine-text: #ffffff; --bg1: #101417; --bg2: #14201a; }
+html[data-theme="kbdark"] .ct-ocean { --bg1: #071a2b; --bg2: #083344; }
+html[data-theme="kbdark"] .ct-sunset { --bg1: #24130c; --bg2: #2e1025; }
+html[data-theme="kbdark"] .ct-forest { --bg1: #101a08; --bg2: #0c2418; }
+html[data-theme="kbdark"] .ct-lavender { --bg1: #17122b; --bg2: #1e1b4b; }
+html[data-theme="kbdark"] .ct-rose { --bg1: #260d14; --bg2: #27102b; }
+.chat-bg { background: linear-gradient(160deg, var(--bg1), var(--bg2)); }
+.bubble-mine { background-color: var(--mine); color: var(--mine-text, #ffffff); }
+body { font-family: ui-sans-serif, system-ui, "Hind Siliguri", sans-serif; }
+
+/* Smooth animation */
+@keyframes kb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kb-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes kb-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.modal-box { animation: kb-pop 0.2s ease-out; }
+.modal-backdrop { animation: kb-fade 0.2s ease-out; }
+[data-viewer] { animation: kb-fade 0.15s ease-out; }
+.anim-in { animation: kb-in 0.22s ease-out both; }
+.anim-fade { animation: kb-fade 0.18s ease-out both; }
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* theme onujayi (OS dark mode-er upor nirbhor kore na) */
+html[data-theme="kblight"] .auth-bg { background-image: linear-gradient(135deg, #E8F7EA, #F5F7FA); }
+html[data-theme="kbdark"] .auth-bg { background-image: linear-gradient(135deg, #1f2529, #161a1d); }
+html[data-theme="kblight"] .soft-note { background: #E8F7EA; color: #2D2D2D; }
+html[data-theme="kbdark"] .soft-note { background: #1f2529; color: #e9edef; }
