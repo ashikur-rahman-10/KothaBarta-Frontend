@@ -7,8 +7,25 @@ export const API_URL = PRIMARY;
 
 const PRIMARY_TIMEOUT = 8000; // backup thakle Vercel-ke etokkhon-i time
 const BACKUP_TIMEOUT = 60000; // Render free ghumiye thakle jagte ~50s lage
-const COOLDOWN = 60000; // Vercel fail korle ek minute Render diye cholbe, tarpor abar Vercel
-let primaryDownUntil = 0;
+const COOLDOWN = 5 * 60000; // Vercel fail korle 5 minute Render diye cholbe, tarpor abar Vercel
+const KEY = "kb-primary-down";
+
+// page reload-eo mone rakhe (mobile data-te Vercel ashole pouchay na, protibar 8s wait korar dorkar nei)
+let primaryDownUntil = (() => {
+    try {
+        return Number(localStorage.getItem(KEY)) || 0;
+    } catch {
+        return 0;
+    }
+})();
+const setDown = (until) => {
+    primaryDownUntil = until;
+    try {
+        until ? localStorage.setItem(KEY, String(until)) : localStorage.removeItem(KEY);
+    } catch {
+        /* storage nai, memory-te thakbe */
+    }
+};
 
 // Vercel -> Render. Vercel-er kono somossha thakle ager chesta thamiye sorasori Render
 const order = () => {
@@ -65,10 +82,11 @@ async function request(path, { method = "GET", body } = {}) {
         const out = await tryBase(base, path, init, hasNext && safeToRepeat ? timeout : Math.max(timeout, 30000), Boolean(BACKUP) && base === BACKUP, safeToRepeat);
 
         if (out.res && !failoverStatus(out.res.status, safeToRepeat)) {
-            if (base === BACKUP && bases[0] === PRIMARY) primaryDownUntil = Date.now() + COOLDOWN;
+            if (base === BACKUP && bases[0] === PRIMARY) setDown(Date.now() + COOLDOWN);
+            else if (base === PRIMARY && primaryDownUntil) setDown(0); // Vercel abar thik
             return out.res;
         }
-        if (base === PRIMARY && BACKUP) primaryDownUntil = Date.now() + COOLDOWN;
+        if (base === PRIMARY && BACKUP) setDown(Date.now() + COOLDOWN);
         last = out;
         // timeout hole ar repeat nirapod na hole (jemon group toiri) onno server-e pathai na
         if (out.timedOut && !safeToRepeat) break;
